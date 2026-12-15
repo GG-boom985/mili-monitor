@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: "发送一条测试推送"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +29,7 @@ jobs:
         env:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          TEST_PUSH: ${{ inputs.test_push && '1' || '' }}
         run: python mili_monitor_cloud.py
       - name: Commit state
         run: |
