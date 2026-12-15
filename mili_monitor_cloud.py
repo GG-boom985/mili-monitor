@@ -2,10 +2,10 @@
 """咪哩约课 琪琪 课程预约监控（云版本，GitHub Actions 用）。
 
 - 每 5 分钟由 GitHub Actions 调用一次。
-- 有人预约时，在开课前 100 分钟通过 Server酱 推送到微信。
+- 有人预约或取消预约（预约人数或名单变化）时，通过 Server酱 / PushPlus 推送到公众号。
+- 开课前 100 分钟窗口内有人成功约课（含窗口内新增预约）时，通过 Bark 推送到 iPhone 响铃。
 - 状态保存在 mili_state.json，由 workflow 提交回仓库，避免重复提醒。
-- 设置环境变量 BARK_KEY（Bark 推送 key，或完整 BARK_URL）即可响铃推送到 iPhone；
-  同时兼容 SERVERCHAN_KEY（Server酱）/ PUSHPLUS_TOKEN（PushPlus）推送到微信。
+- 环境变量 BARK_KEY（Bark 推送 key，或完整 BARK_URL）、SERVERCHAN_KEY、PUSHPLUS_TOKEN。
 - TEST_PUSH=1 时只发测试消息。
 """
 import gzip
@@ -267,11 +267,32 @@ def format_alert(cls, now):
     )
 
 
+def format_change(cls, prev_reserve, kind, now):
+    dt = start_dt(cls)
+    wd = "一二三四五六日"[dt.weekday()]
+    names = "、".join(cls["users"]) if cls["users"] else "（未显示名单）"
+    action = {
+        "预约": "有人预约啦",
+        "取消": "有人取消预约啦",
+        "名单变更": "预约名单有变更",
+    }.get(kind, "有变更")
+    return (
+        f"【咪哩约课提醒】{COACH_NAME}的课{action}！\n\n"
+        f"- 时间：{dt.month}月{dt.day}日（周{wd}）{cls['start']}-{cls['end']}\n"
+        f"- 门店：{cls['store']}\n"
+        f"- 课程：{cls['course']}\n"
+        f"- 预约人数：{prev_reserve} → {cls['reserve']} 人\n"
+        f"- 当前名单：{names}\n"
+        f"- 开课时间：{dt.month}月{dt.day}日（周{wd}）{cls['start']}"
+    )
+
+
 def check_once():
     state = load_state()
     classes = state.setdefault("classes", {})
     now = datetime.now(TZ)
-    alerts = []
+    change_alerts = []
+    ring_alerts = []
     seen = set()
     try:
         fetched = fetch_classes()
@@ -283,21 +304,22 @@ def check_once():
     for cls in fetched:
         pid = str(cls["plan_id"])
         seen.add(pid)
-        rec = classes.setdefault(
-            pid,
-            {
-                "store": cls["store"],
-                "date": cls["date"],
-                "start": cls["start"],
-                "end": cls["end"],
-                "course": cls["course"],
-                "notified_sig": None,
-                "notified_at": None,
-            },
-        )
         users_hash = hashlib.sha256(
             "|".join(sorted(cls["users"])).encode()
         ).hexdigest()[:16]
+        is_new = pid not in classes
+        rec = classes.setdefault(pid, {})
+        prev_reserve = rec.get("reserve")
+        prev_hash = rec.get("users_hash")
+        # 兼容旧状态文件：旧版只有 notified_sig，用于记录 100 分钟提醒
+        if "notified_sig" in rec and "ringed_sig" not in rec:
+            rec["ringed_sig"] = rec.get("notified_sig")
+        if is_new:
+            rec["notified_reserve"] = cls["reserve"]
+            rec["notified_users_hash"] = users_hash
+        elif "notified_reserve" not in rec:
+            rec["notified_reserve"] = prev_reserve if prev_reserve is not None else cls["reserve"]
+            rec["notified_users_hash"] = prev_hash if prev_hash is not None else users_hash
         rec.update(
             {
                 "store": cls["store"],
@@ -314,28 +336,76 @@ def check_once():
             dt = start_dt(cls)
         except Exception:
             continue
-        if cls["reserve"] <= 0:
+        reserve = cls["reserve"] or 0
+        future = now < dt
+        if not future:
             continue
-        if now >= dt:
+        # 预约/取消变化 → 公众号消息
+        if not is_new and rec.get("notified_reserve") is not None:
+            base_reserve = rec.get("notified_reserve")
+            base_hash = rec.get("notified_users_hash")
+            if reserve != base_reserve or users_hash != base_hash:
+                if reserve > base_reserve:
+                    kind = "预约"
+                elif reserve < base_reserve:
+                    kind = "取消"
+                else:
+                    kind = "名单变更"
+                change_alerts.append((cls, base_reserve, kind, users_hash))
+        # 开课前 100 分钟内有人成功约课 → Bark 响铃
+        if reserve > 0:
+            notify_at = dt - timedelta(minutes=LEAD_MINUTES)
+            if now >= notify_at:
+                sig = f"{reserve}|{users_hash}"
+                booked_now = (
+                    not is_new
+                    and prev_reserve is not None
+                    and reserve > prev_reserve
+                )
+                if booked_now:
+                    rec["pending_ring"] = True
+                if rec.get("ringed_sig") is None or rec.get("pending_ring"):
+                    ring_alerts.append((cls, sig))
+    # 预约/取消 → 公众号消息（Server酱/ PushPlus）
+    for cls, prev_reserve, kind, sig in change_alerts:
+        pid = str(cls["plan_id"])
+        rec = classes[pid]
+        msg = format_change(cls, prev_reserve, kind, now)
+        if kind == "预约":
+            title = f"咪哩约课提醒：{COACH_NAME}的课有人预约"
+        elif kind == "取消":
+            title = f"咪哩约课提醒：{COACH_NAME}的课有人取消预约"
+        else:
+            title = f"咪哩约课提醒：{COACH_NAME}的课预约名单有变更"
+        try:
+            send_wechat(title, msg)
+        except Exception as e:
+            log(f"公众号推送异常 plan={pid}: {type(e).__name__} {e}")
             continue
-        notify_at = dt - timedelta(minutes=LEAD_MINUTES)
-        if now < notify_at:
-            continue
-        sig = f"{cls['reserve']}|{rec.get('users_hash','')}"
-        if rec.get("notified_sig") == sig:
-            continue
-        alerts.append(cls)
-    for cls in alerts:
+        rec["notified_reserve"] = cls["reserve"]
+        rec["notified_users_hash"] = sig
+        log(
+            f"已推送公众号变更 plan={pid} {cls['store']} {cls['date']} {cls['start']} "
+            f"reserve={prev_reserve}->{cls['reserve']} {kind}"
+        )
+    # 开课前 100 分钟响铃 → Bark
+    for cls, sig in ring_alerts:
         pid = str(cls["plan_id"])
         rec = classes[pid]
         msg = format_alert(cls, now)
         try:
-            send_push(f"咪哩约课提醒：{COACH_NAME}的课有人预约", msg)
-            rec["notified_sig"] = f"{cls['reserve']}|{rec.get('users_hash','')}"
-            rec["notified_at"] = now.isoformat()
-            log(f"已推送 plan={pid} {cls['store']} {cls['date']} {cls['start']} reserve={cls['reserve']}")
+            send_bark(f"咪哩约课提醒：{COACH_NAME}的课有人预约", msg)
         except Exception as e:
-            log(f"推送异常 plan={pid}: {type(e).__name__} {e}")
+            log(f"Bark响铃异常 plan={pid}: {type(e).__name__} {e}")
+            continue
+        rec["ringed_sig"] = sig
+        rec["notified_sig"] = sig
+        rec["pending_ring"] = False
+        rec["notified_at"] = now.isoformat()
+        log(
+            f"已响铃 plan={pid} {cls['store']} {cls['date']} {cls['start']} "
+            f"reserve={cls['reserve']}"
+        )
     for pid in list(classes.keys()):
         if pid not in seen:
             r = classes[pid]
@@ -346,7 +416,7 @@ def check_once():
                 del classes[pid]
     state["last_heartbeat"] = now.strftime("%Y-%m-%d")
     save_state(state)
-    return len(alerts)
+    return len(change_alerts) + len(ring_alerts)
 
 
 def main():
