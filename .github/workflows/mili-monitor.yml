@@ -27,6 +27,7 @@ jobs:
           python-version: "3.11"
       - name: Run monitor
         env:
+          BARK_KEY: ${{ secrets.BARK_KEY }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           TEST_PUSH: ${{ inputs.test_push && '1' || '' }}
