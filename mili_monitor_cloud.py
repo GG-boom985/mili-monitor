@@ -4,7 +4,9 @@
 - 每 5 分钟由 GitHub Actions 调用一次。
 - 有人预约时，在开课前 100 分钟通过 Server酱 推送到微信。
 - 状态保存在 mili_state.json，由 workflow 提交回仓库，避免重复提醒。
-- 设置环境变量 SERVERCHAN_KEY 即可推送；也兼容 PUSHPLUS_TOKEN。TEST_PUSH=1 时只发测试消息。
+- 设置环境变量 BARK_KEY（Bark 推送 key，或完整 BARK_URL）即可响铃推送到 iPhone；
+  同时兼容 SERVERCHAN_KEY（Server酱）/ PUSHPLUS_TOKEN（PushPlus）推送到微信。
+- TEST_PUSH=1 时只发测试消息。
 """
 import gzip
 import hashlib
@@ -98,6 +100,57 @@ def load_state():
 def save_state(state):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
+
+
+def send_bark(title, desp):
+    key = (os.environ.get("BARK_KEY") or os.environ.get("BARK_URL") or "").strip()
+    if not key:
+        return False
+    base = key.rstrip("/")
+    if not base.startswith("http"):
+        base = "https://api.day.app/" + base
+    params = urllib.parse.urlencode(
+        {"group": "咪哩约课", "sound": "alarm", "call": "1"}
+    )
+    url = (
+        f"{base}/{urllib.parse.quote(title, safe='')}/"
+        f"{urllib.parse.quote(desp, safe='')}?{params}"
+    )
+    req = urllib.request.Request(url, method="GET")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read().decode("utf-8", "replace")
+    log("bark resp: " + body[:300])
+    try:
+        j = json.loads(body)
+    except Exception:
+        j = {}
+    if j.get("code") == 200:
+        return True
+    raise RuntimeError("Bark failed: " + body[:200])
+
+
+def send_push(title, desp):
+    tried = []
+    errors = []
+    if os.environ.get("BARK_KEY") or os.environ.get("BARK_URL"):
+        try:
+            send_bark(title, desp)
+            tried.append("bark")
+        except Exception as e:
+            errors.append(f"bark: {type(e).__name__} {e}")
+    if os.environ.get("SERVERCHAN_KEY") or os.environ.get("PUSHPLUS_TOKEN"):
+        try:
+            send_wechat(title, desp)
+            tried.append("wechat")
+        except Exception as e:
+            errors.append(f"wechat: {type(e).__name__} {e}")
+    if errors:
+        log("部分推送通道失败: " + "; ".join(errors))
+    if tried:
+        return
+    if errors:
+        raise RuntimeError("推送失败: " + "; ".join(errors))
+    raise RuntimeError("未配置任何推送通道（BARK_KEY / SERVERCHAN_KEY / PUSHPLUS_TOKEN）")
 
 
 def send_wechat(title, desp):
@@ -277,7 +330,7 @@ def check_once():
         rec = classes[pid]
         msg = format_alert(cls, now)
         try:
-            send_wechat(f"咪哩约课提醒：{COACH_NAME}的课有人预约", msg)
+            send_push(f"咪哩约课提醒：{COACH_NAME}的课有人预约", msg)
             rec["notified_sig"] = f"{cls['reserve']}|{rec.get('users_hash','')}"
             rec["notified_at"] = now.isoformat()
             log(f"已推送 plan={pid} {cls['store']} {cls['date']} {cls['start']} reserve={cls['reserve']}")
@@ -298,9 +351,9 @@ def check_once():
 
 def main():
     if os.environ.get("TEST_PUSH") or "--test" in sys.argv:
-        send_wechat(
+        send_push(
             "咪哩约课提醒测试",
-            "这是一条测试消息：如果你在微信里看到它，说明 Server酱 推送已经打通。",
+            "这是一条测试消息：如果你看到它，说明推送已经打通。",
         )
         log("测试推送已发送")
         return
