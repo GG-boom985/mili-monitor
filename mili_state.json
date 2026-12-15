@@ -1,0 +1,137 @@
+{
+  "classes": {
+    "27299399": {
+      "store": "麓湖店",
+      "date": "2026-12-16",
+      "start": "10:00",
+      "end": "11:00",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299400": {
+      "store": "麓湖店",
+      "date": "2026-12-16",
+      "start": "14:00",
+      "end": "15:00",
+      "course": "Advance course 技巧进阶",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299407": {
+      "store": "麓湖店",
+      "date": "2026-12-18",
+      "start": "10:00",
+      "end": "11:00",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299408": {
+      "store": "麓湖店",
+      "date": "2026-12-18",
+      "start": "14:30",
+      "end": "15:30",
+      "course": "Advance course 技巧进阶",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299410": {
+      "store": "麓湖店",
+      "date": "2026-12-20",
+      "start": "10:30",
+      "end": "11:30",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299411": {
+      "store": "麓湖店",
+      "date": "2026-12-20",
+      "start": "14:30",
+      "end": "15:30",
+      "course": "Advance course 技巧进阶",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299412": {
+      "store": "麓湖店",
+      "date": "2026-12-20",
+      "start": "16:00",
+      "end": "17:00",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27382171": {
+      "store": "大悦城店",
+      "date": "2026-12-17",
+      "start": "11:00",
+      "end": "12:00",
+      "course": "中级进阶A（满2人开课）",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 2,
+      "users_hash": "0b2fa65b3e621785",
+      "status_text": "预约"
+    },
+    "27299353": {
+      "store": "大悦城店",
+      "date": "2026-12-17",
+      "start": "12:00",
+      "end": "13:00",
+      "course": "Advance course 技巧进阶",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299354": {
+      "store": "大悦城店",
+      "date": "2026-12-17",
+      "start": "14:00",
+      "end": "15:00",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27299355": {
+      "store": "大悦城店",
+      "date": "2026-12-17",
+      "start": "18:00",
+      "end": "19:00",
+      "course": "Basic Course 初级基础",
+      "notified_sig": null,
+      "notified_at": null,
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    }
+  },
+  "last_heartbeat": "2026-12-15"
+}
