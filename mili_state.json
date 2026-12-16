@@ -128,13 +128,13 @@
       "course": "Basic Course 初级基础",
       "notified_sig": null,
       "notified_at": null,
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
+      "reserve": 1,
+      "users_hash": "966b04e116655452",
       "status_text": "预约",
       "ringed_sig": null,
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14"
+      "notified_reserve": 1,
+      "notified_users_hash": "966b04e116655452"
     }
   },
-  "last_heartbeat": "2026-12-16"
+  "last_heartbeat": "2026-12-17"
 }
