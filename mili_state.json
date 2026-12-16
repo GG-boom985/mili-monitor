@@ -22,7 +22,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299407": {
       "store": "麓湖店",
@@ -34,7 +37,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299408": {
       "store": "麓湖店",
@@ -46,7 +52,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299410": {
       "store": "麓湖店",
@@ -58,7 +67,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299411": {
       "store": "麓湖店",
@@ -70,7 +82,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299412": {
       "store": "麓湖店",
@@ -82,7 +97,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27382171": {
       "store": "大悦城店",
@@ -94,7 +112,10 @@
       "notified_at": null,
       "reserve": 2,
       "users_hash": "0b2fa65b3e621785",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 2,
+      "notified_users_hash": "0b2fa65b3e621785"
     },
     "27299353": {
       "store": "大悦城店",
@@ -106,7 +127,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299354": {
       "store": "大悦城店",
@@ -118,7 +142,10 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     },
     "27299355": {
       "store": "大悦城店",
@@ -130,8 +157,11 @@
       "notified_at": null,
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": null,
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14"
     }
   },
-  "last_heartbeat": "2026-12-15"
+  "last_heartbeat": "2026-12-16"
 }
