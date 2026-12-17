@@ -74,36 +74,6 @@
       "ringed_sig": null,
       "notified_reserve": 0,
       "notified_users_hash": "e3b0c44298fc1c14"
-    },
-    "27299354": {
-      "store": "大悦城店",
-      "date": "2026-12-17",
-      "start": "14:00",
-      "end": "15:00",
-      "course": "Basic Course 初级基础",
-      "notified_sig": null,
-      "notified_at": null,
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约",
-      "ringed_sig": null,
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14"
-    },
-    "27299355": {
-      "store": "大悦城店",
-      "date": "2026-12-17",
-      "start": "18:00",
-      "end": "19:00",
-      "course": "Basic Course 初级基础",
-      "notified_sig": null,
-      "notified_at": null,
-      "reserve": 1,
-      "users_hash": "966b04e116655452",
-      "status_text": "预约",
-      "ringed_sig": null,
-      "notified_reserve": 1,
-      "notified_users_hash": "966b04e116655452"
     }
   },
   "last_heartbeat": "2026-12-17"
