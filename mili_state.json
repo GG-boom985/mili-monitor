@@ -81,14 +81,15 @@
       "start": "11:00",
       "end": "12:00",
       "course": "中级进阶A（满2人开课）",
-      "notified_sig": null,
-      "notified_at": null,
+      "notified_sig": "2|0b2fa65b3e621785",
+      "notified_at": "2026-12-17T09:49:51.784116+08:00",
       "reserve": 2,
       "users_hash": "0b2fa65b3e621785",
       "status_text": "预约",
-      "ringed_sig": null,
+      "ringed_sig": "2|0b2fa65b3e621785",
       "notified_reserve": 2,
-      "notified_users_hash": "0b2fa65b3e621785"
+      "notified_users_hash": "0b2fa65b3e621785",
+      "pending_ring": false
     },
     "27299353": {
       "store": "大悦城店",
@@ -98,12 +99,12 @@
       "course": "Advance course 技巧进阶",
       "notified_sig": null,
       "notified_at": null,
-      "reserve": 1,
-      "users_hash": "785c3a49a6826aaa",
+      "reserve": 2,
+      "users_hash": "8113d74aed22df98",
       "status_text": "预约",
       "ringed_sig": null,
-      "notified_reserve": 1,
-      "notified_users_hash": "785c3a49a6826aaa"
+      "notified_reserve": 2,
+      "notified_users_hash": "8113d74aed22df98"
     },
     "27299354": {
       "store": "大悦城店",
