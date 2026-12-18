@@ -1,17 +1,23 @@
 name: mili-monitor
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_push:
         description: "发送一条测试推送"
         type: boolean
         default: false
+      runtime_minutes:
+        description: "本次运行时长（分钟），默认 300；调试可用 3"
+        type: number
+        default: 300
+  # 兜底：万一自续跑链路断了，每 6 小时重启一次
+  schedule:
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: mili-monitor
@@ -20,24 +26,61 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run monitor
+
+      - name: Monitor loop
         env:
           BARK_KEY: ${{ secrets.BARK_KEY }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           TEST_PUSH: ${{ inputs.test_push && '1' || '' }}
-        run: python mili_monitor_cloud.py
-      - name: Commit state
+          RUNTIME_MINUTES: ${{ inputs.runtime_minutes || 300 }}
         run: |
+          set -u
+          if [ "${TEST_PUSH:-}" = "1" ]; then
+            echo "测试模式：只发一次测试推送，不进入轮询"
+            python mili_monitor_cloud.py
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: mili monitor state"
-            git push
+          deadline=$((SECONDS + ${RUNTIME_MINUTES:-300} * 60))
+          n=0
+          while [ $SECONDS -lt $deadline ]; do
+            n=$((n + 1))
+            echo "===== 第 $n 次检查 $(date -u '+%Y-%m-%d %H:%M:%S UTC') ====="
+            python mili_monitor_cloud.py || echo "monitor exited non-zero, continue"
+            if ! git diff --quiet -- mili_state.json 2>/dev/null; then
+              git add mili_state.json
+              git commit -m "chore: mili monitor state" || true
+              git push || { git pull --rebase --autostash || true; git push || echo "push failed"; }
+            fi
+            sleep 300
+          done
+
+      - name: Chain next run
+        if: ${{ inputs.test_push != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/mili-monitor.yml/runs?status=queued&per_page=1"
+          queued=$(curl -sS -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${GH_TOKEN}" "$api" | grep -o '"total_count":[0-9]*' | head -1 | cut -d: -f2)
+          echo "queued runs: ${queued:-unknown}"
+          if [ "${queued:-0}" -gt 0 ]; then
+            echo "已有排队中的运行，跳过续跑"
+            exit 0
           fi
+          code=$(curl -sS -o /tmp/dispatch.json -w '%{http_code}' -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/mili-monitor.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "dispatch http ${code}"
+          cat /tmp/dispatch.json || true
