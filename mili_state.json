@@ -1,20 +1,5 @@
 {
   "classes": {
-    "27299408": {
-      "store": "麓湖店",
-      "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:30",
-      "course": "Advance course 技巧进阶",
-      "notified_sig": null,
-      "notified_at": null,
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约",
-      "ringed_sig": null,
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14"
-    },
     "27299410": {
       "store": "麓湖店",
       "date": "2026-12-20",
