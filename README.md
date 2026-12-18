@@ -8,7 +8,14 @@
 ## 文件
 
 - `mili_monitor_cloud.py`：监控脚本，直接调用咪哩接口，状态存 `mili_state.json`
-- `.github/workflows/mili-monitor.yml`：每 5 分钟运行一次，并自动提交状态
+- `.github/workflows/mili-monitor.yml`：**自续跑**工作流——一次运行内每 5 分钟检查一次，
+  跑到约 5 小时结束前自动触发下一次运行，形成不间断的监控链；另有每 6 小时一次的 cron 兜底。
+
+## 为什么不用普通 cron
+
+GitHub 免费仓库的 `*/5` 定时任务会被严重节流，实测 48 小时内只跑了 9 次（间隔 3–11 小时），
+开课前 100 分钟响铃根本来不及。所以改成「自己触发自己」：手动/兜底触发一次后，
+每次运行结束前调用 GitHub API 启动下一次运行，实测是秒级生效，不受 cron 节流影响。
 
 ## 部署步骤
 
@@ -26,16 +33,17 @@
    - 可选：`PUSHPLUS_TOKEN` = PushPlus token
 6. 开启 Actions 并测试：
    - 仓库顶部 Actions → 若提示启用，点启用。
-   - 选择 `mili-monitor` → Run workflow（可勾选 test_push）→ 运行一次。
-   - 手动运行会发测试消息；公众号收到「咪哩约课提醒测试」且 iPhone 响铃即成功。
-7. 之后每 5 分钟自动运行，无需电脑开机，也不需要翻墙。
+   - 选择 `mili-monitor` → Run workflow（勾选 test_push 可发测试消息）→ 运行一次。
+   - 正式运行（不勾 test_push）会进入约 5 小时的轮询，结束时自动续跑下一次。
+7. 之后无需人工干预，云端每 5 分钟检查一次，电脑关机也不影响。
 
 ## 注意
 
-- GitHub Actions 的 cron 最小间隔 5 分钟，且高峰时可能延迟几分钟；开课前 100 分钟响铃的语义不受影响。
+- 触发靠「自续跑 + 6 小时兜底 cron」，不依赖 GitHub 的 `*/5` 定时；如果发现监控停了（长时间没有 `chore: mili monitor state` 提交），在 Actions 页手动 Run workflow 即可重新拉起来。
 - 状态文件 `mili_state.json` 会自动提交回仓库，避免同一变更/同一课程重复提醒。
 - 如果 60 天仓库没有任何提交，GitHub 可能停用定时任务；脚本每天会更新 `mili_state.json` 里的 `last_heartbeat`，保持仓库活跃。
-- 免费 Server酱额度有限（每天约 5 条）；预约/取消提醒走公众号，响铃走 Bark，两者互不影响。
+- 免费 Server酱额度有限（每天约 5 条）；配置 `PUSHPLUS_TOKEN` 后，Server酱失败（如额度用尽）会自动改用 PushPlus（免费版每天约 200 条）继续发公众号。响铃走 Bark，互不影响。
+- 接口不返回预约人姓名（`users: false`），通知里只能写人数，名单一栏会显示「未显示名单」。
 - 公众号提醒要明显：请在微信里关闭「方糖 Connect」的「消息免打扰」并置顶该服务号。
 
 ## 本地手动测试
