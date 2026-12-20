@@ -97,15 +97,15 @@
       "status_text": "预约"
     },
     "27479322": {
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14",
+      "notified_reserve": 1,
+      "notified_users_hash": "692a4381981123ca",
       "store": "大悦城店",
       "date": "2026-12-22",
       "start": "14:00",
       "end": "15:00",
       "course": "中级进阶A（满2人开课）",
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
+      "reserve": 1,
+      "users_hash": "692a4381981123ca",
       "status_text": "预约"
     },
     "27479327": {
