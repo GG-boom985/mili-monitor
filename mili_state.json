@@ -88,15 +88,15 @@
       "status_text": "预约"
     },
     "27479598": {
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14",
+      "notified_reserve": 1,
+      "notified_users_hash": "fbaad283d04521c3",
       "store": "大悦城店",
       "date": "2026-12-22",
       "start": "10:30",
       "end": "11:30",
       "course": "Basic Course 初级基础",
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
+      "reserve": 1,
+      "users_hash": "fbaad283d04521c3",
       "status_text": "预约"
     },
     "27479321": {
