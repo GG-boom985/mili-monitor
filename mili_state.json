@@ -1,20 +1,5 @@
 {
   "classes": {
-    "27299412": {
-      "store": "麓湖店",
-      "date": "2026-12-20",
-      "start": "16:00",
-      "end": "17:00",
-      "course": "Basic Course 初级基础",
-      "notified_sig": null,
-      "notified_at": null,
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约",
-      "ringed_sig": null,
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14"
-    },
     "27479564": {
       "notified_reserve": 0,
       "notified_users_hash": "e3b0c44298fc1c14",
