@@ -58,7 +58,11 @@
       "course": "Basic Course 初级基础",
       "reserve": 1,
       "users_hash": "fbaad283d04521c3",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": "1|fbaad283d04521c3",
+      "notified_sig": "1|fbaad283d04521c3",
+      "pending_ring": false,
+      "notified_at": "2026-12-22T08:54:11.121568+08:00"
     },
     "27479321": {
       "notified_reserve": 0,
