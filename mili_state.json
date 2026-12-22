@@ -70,7 +70,7 @@
       "course": "中级进阶A（满2人开课）",
       "reserve": 2,
       "users_hash": "498a60b59df0b4dc",
-      "status_text": "预约",
+      "status_text": "已开课",
       "ringed_sig": "2|498a60b59df0b4dc",
       "notified_sig": "2|498a60b59df0b4dc",
       "pending_ring": false,
