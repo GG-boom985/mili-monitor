@@ -159,6 +159,30 @@
       "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
+    },
+    "27479559": {
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14",
+      "store": "麓湖店",
+      "date": "2026-12-26",
+      "start": "17:00",
+      "end": "18:00",
+      "course": "Basic Course 初级基础",
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
+    },
+    "27606013": {
+      "notified_reserve": 0,
+      "notified_users_hash": "e3b0c44298fc1c14",
+      "store": "麓湖店",
+      "date": "2026-12-26",
+      "start": "18:00",
+      "end": "19:00",
+      "course": "Advance course 技巧进阶",
+      "reserve": 0,
+      "users_hash": "e3b0c44298fc1c14",
+      "status_text": "预约"
     }
   },
   "last_heartbeat": "2026-12-22"
