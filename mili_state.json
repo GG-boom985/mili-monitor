@@ -48,18 +48,6 @@
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
     },
-    "27479321": {
-      "notified_reserve": 0,
-      "notified_users_hash": "e3b0c44298fc1c14",
-      "store": "大悦城店",
-      "date": "2026-12-22",
-      "start": "12:15",
-      "end": "13:15",
-      "course": "Advance course 技巧进阶",
-      "reserve": 0,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "已开课"
-    },
     "27479322": {
       "notified_reserve": 2,
       "notified_users_hash": "498a60b59df0b4dc",
