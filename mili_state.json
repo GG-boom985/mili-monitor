@@ -70,7 +70,7 @@
       "course": "Advance course 技巧进阶",
       "reserve": 1,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约",
+      "status_text": "已开课",
       "ringed_sig": "1|e3b0c44298fc1c14",
       "notified_sig": "1|e3b0c44298fc1c14",
       "pending_ring": false,
