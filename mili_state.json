@@ -61,14 +61,14 @@
       "status_text": "预约"
     },
     "27606013": {
-      "notified_reserve": 0,
+      "notified_reserve": 1,
       "notified_users_hash": "e3b0c44298fc1c14",
       "store": "麓湖店",
       "date": "2026-12-26",
       "start": "18:30",
       "end": "19:30",
       "course": "Advance course 技巧进阶",
-      "reserve": 0,
+      "reserve": 1,
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
     },
