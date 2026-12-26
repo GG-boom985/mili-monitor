@@ -48,22 +48,6 @@
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
     },
-    "27606013": {
-      "notified_reserve": 1,
-      "notified_users_hash": "e3b0c44298fc1c14",
-      "store": "麓湖店",
-      "date": "2026-12-26",
-      "start": "18:30",
-      "end": "19:30",
-      "course": "Advance course 技巧进阶",
-      "reserve": 1,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "已开课",
-      "ringed_sig": "1|e3b0c44298fc1c14",
-      "notified_sig": "1|e3b0c44298fc1c14",
-      "pending_ring": false,
-      "notified_at": "2026-12-26T16:53:57.281502+08:00"
-    },
     "27654176": {
       "notified_reserve": 0,
       "notified_users_hash": "e3b0c44298fc1c14",
