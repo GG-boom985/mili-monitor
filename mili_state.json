@@ -34,7 +34,11 @@
       "course": "中级进阶A（满2人开课）",
       "reserve": 2,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": "2|e3b0c44298fc1c14",
+      "notified_sig": "2|e3b0c44298fc1c14",
+      "pending_ring": false,
+      "notified_at": "2026-12-29T12:22:24.721810+08:00"
     },
     "27654181": {
       "notified_reserve": 0,
