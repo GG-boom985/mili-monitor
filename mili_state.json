@@ -13,26 +13,26 @@
       "status_text": "预约"
     },
     "27654182": {
-      "notified_reserve": 1,
+      "notified_reserve": 0,
       "notified_users_hash": "e3b0c44298fc1c14",
       "store": "大悦城店",
       "date": "2026-12-31",
       "start": "12:00",
       "end": "13:00",
       "course": "Advance course 技巧进阶",
-      "reserve": 1,
+      "reserve": 0,
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
     },
     "27654183": {
-      "notified_reserve": 1,
+      "notified_reserve": 2,
       "notified_users_hash": "e3b0c44298fc1c14",
       "store": "大悦城店",
       "date": "2026-12-31",
       "start": "14:00",
       "end": "15:00",
       "course": "Basic Course 初级基础",
-      "reserve": 1,
+      "reserve": 2,
       "users_hash": "e3b0c44298fc1c14",
       "status_text": "预约"
     },
