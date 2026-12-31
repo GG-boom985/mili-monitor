@@ -22,7 +22,11 @@
       "course": "Advance course 技巧进阶",
       "reserve": 1,
       "users_hash": "e3b0c44298fc1c14",
-      "status_text": "预约"
+      "status_text": "预约",
+      "ringed_sig": "1|e3b0c44298fc1c14",
+      "notified_sig": "1|e3b0c44298fc1c14",
+      "pending_ring": false,
+      "notified_at": "2026-12-31T10:20:38.755976+08:00"
     },
     "27654183": {
       "notified_reserve": 1,
