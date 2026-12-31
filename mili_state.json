@@ -1,21 +1,5 @@
 {
   "classes": {
-    "27654183": {
-      "notified_reserve": 1,
-      "notified_users_hash": "e3b0c44298fc1c14",
-      "store": "大悦城店",
-      "date": "2026-12-31",
-      "start": "14:00",
-      "end": "15:00",
-      "course": "Basic Course 初级基础",
-      "reserve": 1,
-      "users_hash": "e3b0c44298fc1c14",
-      "status_text": "已开课",
-      "ringed_sig": "1|e3b0c44298fc1c14",
-      "notified_sig": "1|e3b0c44298fc1c14",
-      "pending_ring": false,
-      "notified_at": "2026-12-31T12:21:44.453349+08:00"
-    },
     "27654184": {
       "notified_reserve": 2,
       "notified_users_hash": "e3b0c44298fc1c14",
